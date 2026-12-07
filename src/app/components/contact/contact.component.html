@@ -11,17 +11,17 @@
       <div class="contact-card">
         <div class="contact-icon">🏠</div> 
         <h3>ទីតាំង</h3>
-        <p>{{ contactInfo.address }}</p>
+        <p><a [href]="contactInfo.locationUrl" target="_blank" rel="noopener noreferrer">{{ contactInfo.address }}</a></p>
       </div>
       <div class="contact-card">
         <div class="contact-icon">📱</div> 
         <h3>ទំនាក់ទំនង</h3>
-        <p>{{ contactInfo.phone }}</p>
+        <p><a [href]="contactInfo.telegramUrl" target="_blank" rel="noopener noreferrer">{{ contactInfo.telegram }}</a></p>
       </div>
       <div class="contact-card">
         <div class="contact-icon">📧</div>
         <h3>អ៊ីមែល</h3>
-        <p>{{ contactInfo.email }}</p>
+        <p><a [href]="'mailto:' + contactInfo.email">{{ contactInfo.email }}</a></p>
       </div>
       <div class="contact-card">
         <div class="contact-icon">⏰</div>

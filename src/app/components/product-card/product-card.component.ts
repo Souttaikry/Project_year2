@@ -64,9 +64,15 @@ export class ProductCardComponent {
       return;
     }
 
-    this.productService.addToCart(this.product);
-
-    alert('Added to cart!');
+    try {
+      this.productService.addToCart(this.product);
+      this.added = true;
+      this.errorMessage = '';
+    } catch (error) {
+      this.errorMessage = error instanceof Error ? error.message : 'Unable to add this product to the cart.';
+    }
   }
 
+  added = false;
+  errorMessage = '';
 }

@@ -1,0 +1,41 @@
+<main class="cart-page">
+  <div class="cart-container">
+    <h1>Your shopping cart</h1>
+
+    <ng-container *ngIf="productService.cart$ | async as items">
+      <div *ngIf="items.length === 0" class="empty-cart">
+        <p>Your cart is empty.</p>
+        <a routerLink="/product" class="action-link">Browse products</a>
+      </div>
+
+      <div *ngIf="items.length > 0" class="cart-layout">
+        <section class="cart-items" aria-label="Cart items">
+          <article class="cart-item" *ngFor="let item of items">
+            <img [src]="item.image" [alt]="item.name">
+            <div class="item-info">
+              <h2>{{ item.name }}</h2>
+              <p>${{ item.price | number:'1.2-2' }} each</p>
+            </div>
+            <div class="quantity-control" aria-label="Quantity">
+              <button type="button" (click)="productService.updateQuantity(item.id, item.quantity - 1)" [attr.aria-label]="'Decrease ' + item.name + ' quantity'">−</button>
+              <span>{{ item.quantity }}</span>
+              <button type="button" (click)="productService.updateQuantity(item.id, item.quantity + 1)" [disabled]="item.quantity >= item.stock" [attr.aria-label]="'Increase ' + item.name + ' quantity'">+</button>
+            </div>
+            <strong>${{ item.price * item.quantity | number:'1.2-2' }}</strong>
+            <button type="button" class="remove-button" (click)="productService.removeFromCart(item.id)">Remove</button>
+          </article>
+        </section>
+
+        <aside class="cart-summary">
+          <h2>Order summary</h2>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong>${{ productService.getCartTotal() | number:'1.2-2' }}</strong>
+          </div>
+          <p>Shipping and payment details are confirmed at checkout.</p>
+          <a routerLink="/checkout" class="checkout-button">Continue to checkout</a>
+        </aside>
+      </div>
+    </ng-container>
+  </div>
+</main>

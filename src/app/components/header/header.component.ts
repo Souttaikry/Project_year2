@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule, Router } from '@angular/router';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { filter } from 'rxjs';
 import { ProductService } from '../../services/product.service';
 
 @Component({
@@ -10,32 +11,43 @@ import { ProductService } from '../../services/product.service';
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.css']
 })
-export class HeaderComponent {
-toggleMenu() {
-throw new Error('Method not implemented.');
-}
-
+export class HeaderComponent implements OnInit {
   cartItemCount = 0;
-isMenuOpen: any;
-isLoggedIn: any;
-
+  isMenuOpen = false;
+  isLoggedIn = localStorage.getItem('loggedIn') === 'true';
+  isAdmin = localStorage.getItem('role') === 'admin';
+  username = localStorage.getItem('username') ?? '';
 
   constructor(private productService: ProductService, private router: Router) {}
 
-  ngOnInit() {
-    const cartCount$ = (this.productService as any).cartCount$;
-    if (cartCount$ && typeof cartCount$.subscribe === 'function') {
-      cartCount$.subscribe((count: number) => {
-        this.cartItemCount = count;
+  ngOnInit(): void {
+    this.productService.cart$.subscribe(items => {
+      this.cartItemCount = items.reduce((count, item) => count + item.quantity, 0);
+    });
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe(() => {
+        this.syncUser();
+        this.isMenuOpen = false;
       });
-    }
   }
 
-  logout() {
+  toggleMenu(): void {
+    this.isMenuOpen = !this.isMenuOpen;
+  }
+
+  logout(): void {
     localStorage.removeItem('loggedIn');
     localStorage.removeItem('role');
-    // this.router.navigate(['/login']);
+    localStorage.removeItem('username');
+    this.syncUser();
+    this.router.navigate(['/home']);
   }
 
-  
+  private syncUser(): void {
+    this.isLoggedIn = localStorage.getItem('loggedIn') === 'true';
+    this.isAdmin = localStorage.getItem('role') === 'admin';
+    this.username = localStorage.getItem('username') ?? '';
+  }
+
 }

@@ -1,0 +1,46 @@
+<main class="checkout-page">
+  <div class="checkout-container">
+    <h1>Checkout and payment</h1>
+
+    <form #checkoutForm="ngForm" (ngSubmit)="placeOrder()" class="checkout-form">
+      <section>
+        <h2>Delivery details</h2>
+        <label>
+          Full name
+          <input type="text" name="name" [(ngModel)]="customer.name" required>
+        </label>
+        <label>
+          Phone number
+          <input type="tel" name="phone" [(ngModel)]="customer.phone" required>
+        </label>
+        <label>
+          Delivery address
+          <textarea name="address" [(ngModel)]="customer.address" required rows="3"></textarea>
+        </label>
+      </section>
+
+      <section>
+        <h2>Payment method</h2>
+        <label class="payment-option">
+          <input type="radio" name="paymentMethod" value="cash-on-delivery" [(ngModel)]="customer.paymentMethod">
+          Cash on delivery
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="paymentMethod" value="bank-transfer" [(ngModel)]="customer.paymentMethod">
+          Bank transfer (arrange payment with the shop)
+        </label>
+      </section>
+
+      <aside class="checkout-summary">
+        <p class="error-message" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+        <div>
+          <span>Total</span>
+          <strong>${{ productService.getCartTotal() | number:'1.2-2' }}</strong>
+        </div>
+        <p>This demo records your order and creates an invoice. No online payment is processed.</p>
+        <button type="submit" [disabled]="checkoutForm.invalid">Place order</button>
+        <a routerLink="/cart">Back to cart</a>
+      </aside>
+    </form>
+  </div>
+</main>

@@ -1,0 +1,140 @@
+.invoice-page {
+  min-height: 55vh;
+  padding: 48px 20px 72px;
+  background: #fff9fb;
+}
+
+.invoice {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 36px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .07);
+}
+
+.invoice header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #eee;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #d63384;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+h1 {
+  margin: 6px 0 0;
+  color: #2d3748;
+}
+
+.invoice-number {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  text-align: right;
+}
+
+.invoice-number span,
+.customer-details p {
+  color: #718096;
+}
+
+.customer-details,
+.invoice-items {
+  padding: 24px 0;
+}
+
+.customer-details h2,
+.invoice-items h2 {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+.customer-details p {
+  margin: 4px 0;
+}
+
+.invoice-row {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) 55px 90px 100px;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.invoice-head {
+  color: #718096;
+  font-weight: 600;
+}
+
+.invoice-total {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
+  padding-top: 18px;
+  font-size: 1.15rem;
+}
+
+.invoice-note {
+  margin: 0 0 20px;
+  color: #718096;
+}
+
+.invoice-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.invoice-actions button,
+.invoice-actions a {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #d63384;
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.invoice-actions a {
+  background: #f7e3ed;
+  color: #8f2157;
+}
+
+@media print {
+  .invoice-page {
+    padding: 0;
+    background: white;
+  }
+
+  .invoice {
+    max-width: none;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .invoice-actions {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .invoice {
+    padding: 22px;
+  }
+
+  .invoice-row {
+    grid-template-columns: minmax(70px, 1fr) 35px 70px 80px;
+    gap: 6px;
+    font-size: .85rem;
+  }
+}

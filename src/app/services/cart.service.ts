@@ -1,24 +1,23 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { map } from 'rxjs';
+import { Product } from '../models/product.model';
+import { ProductService } from './product.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CartService {
+  cartCount$ = this.productService.cart$.pipe(
+    map(items => items.reduce((count, item) => count + item.quantity, 0))
+  );
 
-  private cartItems: any[] = [];
+  constructor(private productService: ProductService) {}
 
-  private cartCount = new BehaviorSubject<number>(0);
-  cartCount$ = this.cartCount.asObservable();
-
-  constructor() {}
-
-  addToCart(product: any) {
-    this.cartItems.push(product);
-    this.cartCount.next(this.cartItems.length);
+  addToCart(product: Product): void {
+    this.productService.addToCart(product);
   }
 
   getCartItems() {
-    return this.cartItems;
+    return this.productService.getCartItems();
   }
 }

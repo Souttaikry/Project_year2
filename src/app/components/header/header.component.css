@@ -52,7 +52,26 @@
 
 .nav-link:hover{
     color:#d63384;
+    transition: all 0.3s ease;
 }
+
+.user-name{
+    color:#333;
+    font-weight:600;
+    white-space:nowrap;
+}
+
+.logout-btn{
+    border:0;
+    background:transparent;
+    cursor:pointer;
+}
+/* .nav-link:hover::after{
+    t
+    width:100%;
+    color:#d63384;
+    border-bottom:2px solid #d63384;
+} */
 
 /* Right Side */
 .header-actions{
@@ -63,10 +82,13 @@
 
 .cart-btn{
     position:relative;
+    display:block;
     background:#f8f8f8;
     border:none;
     width:45px;
     height:45px;
+    text-decoration:none;
+    
     border-radius:50%;
     cursor:pointer;
     font-size:20px;
@@ -74,8 +96,17 @@
 }
 
 .cart-btn:hover{
-    background:#d63384;
+    background:#05b631;
     color:#fff;
+    align-items:center;
+}
+
+.class_order{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
 }
 
 .cart-count{
@@ -95,4 +126,91 @@
 
 .menu-toggle{
     display:none;
+}
+
+@media (max-width: 900px) {
+    .header-content{
+        height:68px;
+    }
+
+    .logo img{
+        width:88px;
+        height:88px;
+    }
+
+    .nav{
+        display:none;
+        position:absolute;
+        top:100%;
+        left:0;
+        right:0;
+        padding:8px 20px 16px;
+        background:#fff;
+        box-shadow:0 8px 12px rgba(0,0,0,.08);
+    }
+
+    .nav.nav-open{
+        display:block;
+    }
+
+    .nav-list{
+        flex-direction:column;
+        gap:0;
+    }
+
+    .nav-list li a{
+        display:block;
+        padding:12px 4px;
+    }
+
+    .header-actions{
+        gap:10px;
+    }
+
+    .menu-toggle{
+        display:flex;
+        width:40px;
+        height:40px;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        gap:5px;
+        border:0;
+        border-radius:8px;
+        background:#f8f8f8;
+        cursor:pointer;
+    }
+
+    .hamburger{
+        display:block;
+        width:19px;
+        height:2px;
+        background:#333;
+    }
+}
+
+@media (max-width: 480px) {
+    .container{
+        padding:0 12px;
+    }
+
+    .logo img{
+        width:64px;
+        height:64px;
+    }
+
+    .header-actions{
+        gap:7px;
+    }
+
+    .user-name{
+        max-width:76px;
+        overflow:hidden;
+        text-overflow:ellipsis;
+    }
+
+    .cart-btn{
+        width:40px;
+        height:40px;
+    }
 }

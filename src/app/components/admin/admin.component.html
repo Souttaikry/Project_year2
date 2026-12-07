@@ -1,0 +1,117 @@
+<main class="admin-page">
+  <div class="admin-container">
+    <header class="admin-heading">
+      <div>
+        <p class="eyebrow">ADMINISTRATION</p>
+        <h1>Inventory management</h1>
+      </div>
+      <span>Signed in as {{ username }}</span>
+    </header>
+
+    <section class="summary-cards" aria-label="Store overview">
+      <article class="summary-card">
+        <span>Products</span>
+        <strong>{{ products.length }}</strong>
+      </article>
+      <article class="summary-card">
+        <span>Units in stock</span>
+        <strong>{{ totalStock }}</strong>
+      </article>
+      <article class="summary-card">
+        <span>Low-stock products</span>
+        <strong>{{ lowStockCount }}</strong>
+      </article>
+      <article class="summary-card">
+        <span>Customer logins recorded</span>
+        <strong>{{ customerLoginCount }}</strong>
+      </article>
+    </section>
+
+    <section class="management-section">
+      <div class="section-heading">
+        <div>
+          <h2>Product inventory</h2>
+          <p class="help-text">Update a product's price or available stock, then save that row.</p>
+        </div>
+        <input
+          type="search"
+          name="productSearch"
+          [(ngModel)]="searchTerm"
+          placeholder="Search products"
+          aria-label="Search products">
+      </div>
+    <p class="error-message" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price (USD)</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of filteredProducts">
+            <td class="product-cell">
+              <img [src]="product.image" [alt]="product.name">
+              <span>{{ product.name }}</span>
+            </td>
+            <td>
+              <input type="number" min="0" step="0.01" [name]="'price-' + product.id" [(ngModel)]="product.price" [attr.aria-label]="'Price for ' + product.name">
+            </td>
+            <td>
+              <input type="number" min="0" step="1" [name]="'stock-' + product.id" [(ngModel)]="product.stock" [attr.aria-label]="'Stock for ' + product.name">
+            </td>
+            <td>
+              <span class="stock-status" [class.low-stock]="product.stock <= 5">
+                {{ product.stock === 0 ? 'Out of stock' : product.stock <= 5 ? 'Low stock' : 'In stock' }}
+              </span>
+            </td>
+            <td>
+              <button type="button" (click)="saveProduct(product)">Save</button>
+              <span class="saved-message" *ngIf="savedProductId === product.id">Saved</span>
+            </td>
+          </tr>
+          <tr *ngIf="filteredProducts.length === 0">
+            <td colspan="5" class="empty-state">No products match your search.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    </section>
+
+    <section class="management-section customer-section">
+      <div class="section-heading">
+        <div>
+          <h2>Customer login activity</h2>
+          <p class="help-text">Usernames and login times are stored in this browser. Passwords are never recorded.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer username</th>
+              <th>Last login</th>
+              <th>Total logins</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let customer of customerLogins">
+              <td>{{ customer.username }}</td>
+              <td>{{ customer.lastLoginAt | date:'medium' }}</td>
+              <td>{{ customer.loginCount }}</td>
+            </tr>
+            <tr *ngIf="customerLogins.length === 0">
+              <td colspan="3" class="empty-state">No customer logins recorded yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>

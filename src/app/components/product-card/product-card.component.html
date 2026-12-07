@@ -5,8 +5,8 @@
       <span class="badge new" *ngIf="product.isNew">New</span>
       <span class="badge sale" *ngIf="product.isSale">Sale</span>
     </div>
-    <button routerLink="/cart" class="quick-add" (click)="addToCart()">
-      add to cart
+    <button class="quick-add" (click)="addToCart()" [disabled]="product.stock === 0" [attr.aria-label]="'Add ' + product.name + ' to cart'">
+      {{ product.stock === 0 ? 'Sold out' : added ? 'Added!' : 'Add to cart' }}
     </button>
   </div>
 

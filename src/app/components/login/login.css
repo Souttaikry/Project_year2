@@ -1,0 +1,99 @@
+* {
+  box-sizing: border-box;
+}
+
+.login-container {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 40px 32px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.login-container h2 {
+  margin: 0 0 28px;
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+  color: #2b2b2b;
+}
+
+/* Role selector */
+.role-select {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.role-select label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+}
+
+.role-select input[type="radio"] {
+  accent-color: #d85a30;
+  cursor: pointer;
+}
+
+/* Inputs */
+.login-container input[type="text"],
+.login-container input[type="password"] {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-container input[type="text"]:focus,
+.login-container input[type="password"]:focus {
+  outline: none;
+  border-color: #d85a30;
+  box-shadow: 0 0 0 3px rgba(216, 90, 48, 0.15);
+}
+
+.login-container input::placeholder {
+  color: #aaa;
+}
+
+/* Submit button */
+.login-container button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  background: #d85a30;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.login-container button:hover {
+  background: #b8451f;
+}
+
+.login-container button:active {
+  transform: scale(0.98);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .login-container {
+    margin: 40px 16px;
+    padding: 32px 20px;
+  }
+}

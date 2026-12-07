@@ -1,0 +1,48 @@
+<section class="faq-section section">
+  <div class="container">
+    <!-- FAQ Header -->
+    <div class="section-title">
+      <h1>សំណួរញឹកញាប់ (FAQ)</h1>
+      <p>ស្វែងរកចម្លើយសម្រាប់សំណួរដែលសួរញឹកញាប់អំពីផលិតផលរបស់យើង ការដឹកជញ្ជូន និងគោលការណ៍ផ្សេងៗ</p>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="category-filter">
+      <button 
+        *ngFor="let category of categories"
+        class="filter-btn"
+        [class.active]="selectedCategory === category"
+        (click)="selectCategory(category)">
+        {{ category }}
+      </button>
+    </div>
+
+    <!-- FAQ List -->
+    <div class="faq-list">
+      <div 
+        *ngFor="let faq of getFilteredFAQs()" 
+        class="faq-item"
+        [class.expanded]="expandedFAQ === faq.id">
+        <div class="faq-question" (click)="toggleFAQ(faq.id)">
+          <h3>{{ faq.question }}</h3>
+          <span class="faq-icon">{{ expandedFAQ === faq.id ? '−' : '+' }}</span>
+        </div>
+        <div class="faq-answer" [class.show]="expandedFAQ === faq.id">
+          <p>{{ faq.answer }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact CTA -->
+    <div class="faq-cta">
+      <div class="cta-content">
+        <h2>នៅតែមានសំណួរទៀតទេ?</h2>
+        <p>មិនអាចរកចម្លើយដែលអ្នកកំពុងស្វែងរកទេមែនទេ? ក្រុមការងារគាំទ្រអតិថិជនរបស់យើងនៅទីនេះដើម្បីជួយអ្នក។</p>
+        <div class="cta-actions">
+          <a href="#contact" class="btn btn-primary">ទាក់ទងក្រុមគាំទ្រអតិថិជន</a>
+          <a href="mailto:support@sunnycosmetics.com" class="btn btn-secondary">អុីមែលមកកាន់យើង</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,80 @@
+<section class="contact-section section">
+  <div class="container">
+    <!-- Contact Header -->
+    <div class="section-title">
+      <h1>ទំនាក់ទំនង</h1>
+      <p>សម្រស់កាន់តែស្អាត ជាមួយក្រុមហ៊ុនCostme beauty.</p>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="contact-info-grid">
+      <div class="contact-card">
+        <div class="contact-icon">🏠</div> 
+        <h3>ទីតាំង</h3>
+        <p>{{ contactInfo.address }}</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📱</div> 
+        <h3>ទំនាក់ទំនង</h3>
+        <p>{{ contactInfo.phone }}</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📧</div>
+        <h3>អ៊ីមែល</h3>
+        <p>{{ contactInfo.email }}</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">⏰</div>
+        <h3>ម៉ោងធ្វើការ</h3>
+        <p>{{ contactInfo.hours }}</p>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form-section">
+      <div class="contact-content">
+        <div class="form-container">
+          <h2>ផ្ងើរសារមកកាន់យើង!</h2>
+          <form class="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">នាមត្រកល់</label>
+                <input type="text" id="firstName" name="firstName" required>
+              </div>
+              <div class="form-group">
+                <label for="lastName">នាមខ្លួន</label>
+                <input type="text" id="lastName" name="lastName" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">អ៊ីមែល</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label for="subject">ប្រធានបទ</label>
+              <select id="subject" name="subject" required>
+                <option value="">ជ្រើសប្រធានបទ</option>
+                <option value="general">សំណួរទូទៅ</option>
+                <option value="product">សំណួរផលិតផល</option>
+                <option value="order">សំណួរបញ្ជាទិញ</option>
+                <option value="partnership">ភាពជាដៃគូ</option>
+                <option value="press">សំណួរព័ត៌មាន</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">សារ</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">ផ្ញើសារ</button>
+          </form>
+        </div>
+        <div class="contact-image">
+          <img src="https://scontent.fpnh1-2.fna.fbcdn.net/v/t39.30808-6/588726539_853106814035772_8783454305070244717_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=7b2446&_nc_ohc=xJf0z8pNiLIQ7kNvwGBMFbU&_nc_oc=Adk7F2ncdwTPnOqOz1VZOZP_reeEvd5Va32bQsMWiaDPP5mtXhLqpcAkFfmBOl2PDOc&_nc_zt=23&_nc_ht=scontent.fpnh1-2.fna&_nc_gid=7i16ayf1sG6tfg9h_TuUDg&_nc_ss=8&oh=00_Afy9CC5CFNauXZ-PQI19DO2en3CAjldK4PbI-RSfFfmxfg&oe=69B59F1B" [width]="200" alt="Contact us">
+        </div>
+      </div>
+    </div>
+
+    <!-- Team Section -->
+    
+  </div>
+</section>

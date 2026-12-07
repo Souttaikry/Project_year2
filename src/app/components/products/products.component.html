@@ -1,0 +1,44 @@
+
+
+<section class="products-section section" id="products">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>ផលិតផលថ្មីៗ</h2>
+      <p>រីករាយជាមួយគ្រឿងសម្អាងថ្មីៗ និងប្លែកៗ សម្រាប់អ្នក</p>
+    </div>
+
+    <div class="featured-grid grid grid-4">
+      <app-product-card 
+        *ngFor="let product of featuredProducts" 
+        [product]="product">
+      </app-product-card>
+    </div>
+
+    <div class="all-products">
+
+      <div class="section-title">
+        <h2>ផលិតផលខូសមី</h2>
+        <p>រកមើលការបញ្ចុះតម្លៃនៃផលិតផលយ៉ាងទាក់ទាញ</p>
+      </div>
+
+      <div class="category-filter">
+        <button 
+          *ngFor="let category of categories"
+          class="filter-btn"
+          [class.active]="selectedCategory === category"
+          (click)="selectCategory(category)">
+          {{ category }}
+        </button>
+      </div>
+
+      <div class="products-grid grid grid-3">
+        <app-product-card 
+          *ngFor="let product of getFilteredProducts()" 
+          [product]="product">
+        </app-product-card>
+      </div>
+
+    </div>
+  </div>
+</section>

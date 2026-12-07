@@ -1,0 +1,42 @@
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+
+      <!-- Logo -->
+      <a routerLink="/home" class="logo">
+        <img src="assets/products/logo.png" alt="CostMe Beauty Logo">
+      </a>
+
+      <!-- Navigation -->
+      <nav class="nav" [class.nav-open]="isMenuOpen">
+        <ul class="nav-list">
+          <li><a routerLink="/home" class="nav-link">Home</a></li>
+          <li><a routerLink="/about" fragment="about" class="nav-link">About</a></li>
+          <li><a routerLink="/product" fragment="products" class="nav-link">Products</a></li>
+          <li><a routerLink="/contact" class="nav-link">Contact</a></li>
+          <li><a routerLink="/faq" class="nav-link">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right Side -->
+      <div class="header-actions">
+        <a routerLink="/cart" class="cart-btn">
+          🛒
+          <span class="cart-count" *ngIf="cartItemCount > 0">
+            {{ cartItemCount }}
+          </span>
+        </a>
+
+        <button class="menu-toggle" (click)="toggleMenu()">
+          <span class="hamburger"></span>
+          <span class="hamburger"></span>
+          <span class="hamburger"></span>
+        </button>
+
+        <a *ngIf="!isLoggedIn" routerLink="/login" class="nav-link">Login</a>
+        <button *ngIf="isLoggedIn" (click)="logout()" class="nav-link">Logout</button>
+      </div>
+
+    </div>
+  </div>
+</header>
